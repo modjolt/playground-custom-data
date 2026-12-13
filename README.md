@@ -8,17 +8,26 @@ In [TensorFlow Playground](https://github.com/tensorflow/playground) (master at 
 
 ## Try this mod
 
-Paste this into Claude Code on your Mac:
+**Where it works** (ModJolt 0.4.0-rc.1, adding this mod as someone else's code):
+
+| System | This mod | How we know |
+|---|---|---|
+| macOS (Apple silicon) | Not supported in 0.4.0-rc.1 | Its checks drive a browser, and on macOS ModJolt starts no browser for someone else's code. After your approval the import stops with the reason; `modjolt abort` leaves the mod out. |
+| Linux | Verified | In a Debian 13 virtual machine by the maintainers: not on real hardware, not in a desktop session. |
+
+Build notes: Node.js 22. Builds the app before its checks.
+
+For Linux: paste this into Claude Code on a Linux machine. It was verified in the maintainers' Debian 13 virtual machine only, never on real hardware. On a Mac it stops after your approval (see above).
 
 ```text
-Give me tensorflow/playground with this exact mod: https://github.com/modjolt/playground-custom-data/tree/67bd4eb6b8a4032982c32aa55485b8c3f51789d3/custom-data and nothing else. If ModJolt is not installed, get it only from its official release https://github.com/modjolt/modjolt/releases/tag/v0.3.0-rc.23 and, before installing, verify the release and asset attestations with gh and check that the archive's SHA-256 is d61b5f0a4ea73868d3a0e43f57cf1e1f7023357aa31bf9c51152476cabd07a4c. Use a fresh copy of the TensorFlow Playground version the mod names. Show me what the mods change and stop for my own approval before any third-party code runs. Then open the working app. Stop if any verification fails.
+Give me tensorflow/playground with this exact mod: https://github.com/modjolt/playground-custom-data/tree/67bd4eb6b8a4032982c32aa55485b8c3f51789d3/custom-data and nothing else. If ModJolt is not installed, get it only from its official release https://github.com/modjolt/modjolt/releases/tag/v0.4.0-rc.1 and, before installing, verify the release and asset attestations with gh and check that the archive's SHA-256 is ce634a1ccf8fe24f611f7719ccd7f0e2aaa92688e7106f193592376042c61cb3. Use a fresh copy of the TensorFlow Playground version the mod names. Show me what the mods change and stop for my own approval before any third-party code runs. Then open the working app. Stop if any verification fails.
 ```
 
 This link is pinned to one exact version (commit `67bd4eb6b8a4032982c32aa55485b8c3f51789d3`); this page can change, the pinned files can't.
 
 **Before you paste it:**
 - Check that the ModJolt link in it really is `github.com/modjolt/modjolt`. An attestation shows the file came from that release; it doesn't make the code safe.
-- It needs Claude Code on an Apple-silicon Mac, Node.js 22, git, the GitHub CLI (`gh`) signed in to any GitHub account (to verify the release), Google Chrome and a few GB free ([full list](https://github.com/modjolt/modjolt/blob/main/docs/QUICKSTART.md)).
+- It needs Claude Code on macOS (Apple silicon) or Linux ([see PLATFORMS](https://github.com/modjolt/modjolt/blob/main/docs/PLATFORMS.md)), Node.js 22, git, the GitHub CLI (`gh`) signed in to any GitHub account (to verify the release), on Linux also bubblewrap and Chromium from the distribution (not a snap), and a few GB free ([full list](https://github.com/modjolt/modjolt/blob/main/docs/QUICKSTART.md)).
 - Use a test setup: the customised app runs with your own rights, and undo restores code, not data.
 
 **What it does and doesn't do:** A Load your data button in the Data column reads a CSV or JSON file of x, y, label points (classification or regression), scales it to fit the view with the same scale on both axes, splits it by the training ratio and keeps it across reloads. A broken file is refused with the line number and the loaded data stays. With fewer training points than the batch size, custom data still trains (stock never updates weights then); built-in datasets train exactly as before. Checked offline in headless Chrome: the 20 points in a test file appear exactly where and in the colours expected, training halves the loss, errors show, and regression works; a guard with a fixed seed keeps the built-in datasets, losses, canvases and the rest of the page identical to stock. The app has no test suite; tsc passes. It answers [playground#119](https://github.com/tensorflow/playground/issues/119) (also #20 and #111).
