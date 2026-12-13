@@ -1,0 +1,61 @@
+{
+  "apexMod": 2,
+  "minEngine": "0.1.0",
+  "madeWith": "0.3.0-rc.23",
+  "id": "custom-data",
+  "title": "Load your own points from a CSV or JSON file and train TensorFlow Playground on them",
+  "author": "ModJolt",
+  "app": "tensorflow/playground",
+  "upstream": "https://github.com/tensorflow/playground.git",
+  "base": {
+    "ref": "02469bd3751764b20486015d4202b792af5362a6",
+    "sha": "02469bd3751764b20486015d4202b792af5362a6"
+  },
+  "requires": [],
+  "checks": [
+    {
+      "name": "data-loaded",
+      "run": "node \"$MODJOLT_CHECKS/data.mjs\" custom"
+    },
+    {
+      "name": "stock-unchanged",
+      "run": "node \"$MODJOLT_CHECKS/data.mjs\" unchanged"
+    }
+  ],
+  "files": [
+    "index.html",
+    "src/dataset.ts",
+    "src/playground.ts",
+    "src/state.ts",
+    "styles.css"
+  ],
+  "guards": [
+    "stock-unchanged"
+  ],
+  "evidence": {
+    "state": "verified",
+    "proven": [
+      "data-loaded"
+    ],
+    "guards": [
+      "stock-unchanged"
+    ],
+    "on": {
+      "version": "02469bd3751764b20486015d4202b792af5362a6",
+      "commit": "02469bd3751764b20486015d4202b792af5362a6",
+      "os": "darwin-arm64",
+      "node": "22.22.1",
+      "date": "2026-12-12"
+    }
+  },
+  "setup": {
+    "install": "npm ci",
+    "hints": [
+      "package.json has a build script (npm run prep && npm run build-js && npm run build-css && npm). If the app must be built before it runs: modjolt config build \"npm run build\""
+    ],
+    "run": "cd {copy} && npm run build && NO_UPDATE_CHECK=1 node_modules/.bin/serve -n -l tcp://127.0.0.1:47318 dist",
+    "build": "set -e; B=\"$MODJOLT_BUILD/app\"; mkdir -p \"$B\"; cp index.html analytics.js \"$B/\"; node_modules/.bin/concat -o \"$B/lib.js\" node_modules/material-design-lite/material.min.js node_modules/seedrandom/seedrandom.min.js; node_modules/.bin/concat -o \"$B/bundle.css\" node_modules/material-design-lite/material.min.css styles.css; node_modules/.bin/browserify src/playground.ts -p [tsify] -o \"$B/bundle.raw.js\"; node_modules/.bin/uglifyjs \"$B/bundle.raw.js\" -c -o \"$B/bundle.js\" 2>/dev/null; rm \"$B/bundle.raw.js\"",
+    "test": "node_modules/.bin/tsc --noEmit -p ."
+  },
+  "hash": "2928ab2716f3e0a8386e3382200e752ba6f1ed15a61a31b48d8c033529002af6"
+}

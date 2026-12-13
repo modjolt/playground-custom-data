@@ -1,0 +1,980 @@
+{
+ "default": {
+  "start": {
+   "hash": "#activation=tanh&batchSize=10&dataset=circle&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.12345&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+   "iter": "000,000",
+   "lossTrain": "0.502",
+   "lossTest": "0.518",
+   "points": "409ecd6eba60e04f",
+   "canvases": [
+    "d0fc18f01e90624f",
+    "064454d1cf9cac33",
+    "5f25cdb0136c527e",
+    "637fd8824069cd02",
+    "9a2dc302f1adeb64",
+    "cac574f823e2026e",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "dc2b46ef32273077"
+   ],
+   "title": "A Neural Network Playground",
+   "dom": {
+    "header": "e65649b5bdf9e2b2",
+    "#top-controls": "eb138e63aa0bcb82",
+    "#main-part > .column.features": "c9e4630849ba9f12",
+    "#main-part > .column.hidden-layers": "c60febf738428d11",
+    "#main-part > .column.output": "d4d785fa6f7fccc0",
+    ".more": "bb016a7902b4daea",
+    "#article-text": "4151d3a51c0bdfc6",
+    "footer": "5f2ac68292e47e2e",
+    "dataHeading": "a1c0d80fb4b2bdee",
+    "datasetQuestion": "137fd413278c1ece",
+    ".ui-percTrainData": "75d94b0c9888ae23",
+    ".ui-noise": "72bf25993eaff1e9",
+    ".ui-batchSize": "4d22fca9d47e6c4b",
+    "#data-regen-button": "90107ef3af09da58"
+   },
+   "tiles": [
+    [
+     "ef1c7879acb41cc4",
+     "",
+     "dfb375671c45a74c"
+    ],
+    [
+     "84af085ff50d7e3f",
+     "",
+     "8343180f2b9d2aea"
+    ],
+    [
+     "66c42eed905016fe",
+     "",
+     "6acac276a26f9b38"
+    ],
+    [
+     "690e63b8042fa16b",
+     "",
+     "6cf37b1f9d0adeb9"
+    ],
+    [
+     "2dd4aaef6cdca020",
+     "none",
+     "222b690cf21b5729"
+    ],
+    [
+     "96194077cb5a16b9",
+     "none",
+     "222b690cf21b5729"
+    ]
+   ]
+  },
+  "step1": {
+   "hash": "#activation=tanh&batchSize=10&dataset=circle&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.12345&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+   "iter": "000,001",
+   "lossTrain": "0.496",
+   "lossTest": "0.509",
+   "points": "409ecd6eba60e04f",
+   "canvases": [
+    "a55b61c36fa6800a",
+    "8dadd588c345c343",
+    "848160c360ad255e",
+    "362a640eebc07366",
+    "8a2de517e30f801a",
+    "9101d43a50a3e92c",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "d5615fa042eb6b02"
+   ]
+  },
+  "step10": {
+   "hash": "#activation=tanh&batchSize=10&dataset=circle&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.12345&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+   "iter": "000,010",
+   "lossTrain": "0.476",
+   "lossTest": "0.496",
+   "points": "409ecd6eba60e04f",
+   "canvases": [
+    "dcc3fbf0e69d92de",
+    "3c49a61b513292ef",
+    "147763b6846502fb",
+    "a8edbb18f5abe231",
+    "7ae3ec5a04da42ce",
+    "20c089bcabef7e93",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "2bdaa29fb2b22260"
+   ]
+  }
+ },
+ "circle": {
+  "start": {
+   "hash": "#activation=tanh&batchSize=10&dataset=circle&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.12345&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+   "iter": "000,000",
+   "lossTrain": "0.502",
+   "lossTest": "0.518",
+   "points": "409ecd6eba60e04f",
+   "canvases": [
+    "d0fc18f01e90624f",
+    "064454d1cf9cac33",
+    "5f25cdb0136c527e",
+    "637fd8824069cd02",
+    "9a2dc302f1adeb64",
+    "cac574f823e2026e",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "dc2b46ef32273077"
+   ],
+   "title": "A Neural Network Playground",
+   "dom": {
+    "header": "e65649b5bdf9e2b2",
+    "#top-controls": "eb138e63aa0bcb82",
+    "#main-part > .column.features": "c9e4630849ba9f12",
+    "#main-part > .column.hidden-layers": "c60febf738428d11",
+    "#main-part > .column.output": "d4d785fa6f7fccc0",
+    ".more": "bb016a7902b4daea",
+    "#article-text": "4151d3a51c0bdfc6",
+    "footer": "5f2ac68292e47e2e",
+    "dataHeading": "a1c0d80fb4b2bdee",
+    "datasetQuestion": "137fd413278c1ece",
+    ".ui-percTrainData": "75d94b0c9888ae23",
+    ".ui-noise": "72bf25993eaff1e9",
+    ".ui-batchSize": "4d22fca9d47e6c4b",
+    "#data-regen-button": "90107ef3af09da58"
+   },
+   "tiles": [
+    [
+     "ef1c7879acb41cc4",
+     "",
+     "dfb375671c45a74c"
+    ],
+    [
+     "84af085ff50d7e3f",
+     "",
+     "8343180f2b9d2aea"
+    ],
+    [
+     "66c42eed905016fe",
+     "",
+     "6acac276a26f9b38"
+    ],
+    [
+     "690e63b8042fa16b",
+     "",
+     "6cf37b1f9d0adeb9"
+    ],
+    [
+     "2dd4aaef6cdca020",
+     "none",
+     "222b690cf21b5729"
+    ],
+    [
+     "96194077cb5a16b9",
+     "none",
+     "222b690cf21b5729"
+    ]
+   ]
+  },
+  "step1": {
+   "hash": "#activation=tanh&batchSize=10&dataset=circle&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.12345&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+   "iter": "000,001",
+   "lossTrain": "0.496",
+   "lossTest": "0.509",
+   "points": "409ecd6eba60e04f",
+   "canvases": [
+    "a55b61c36fa6800a",
+    "8dadd588c345c343",
+    "848160c360ad255e",
+    "362a640eebc07366",
+    "8a2de517e30f801a",
+    "9101d43a50a3e92c",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "d5615fa042eb6b02"
+   ]
+  },
+  "step10": {
+   "hash": "#activation=tanh&batchSize=10&dataset=circle&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.12345&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+   "iter": "000,010",
+   "lossTrain": "0.476",
+   "lossTest": "0.496",
+   "points": "409ecd6eba60e04f",
+   "canvases": [
+    "dcc3fbf0e69d92de",
+    "3c49a61b513292ef",
+    "147763b6846502fb",
+    "a8edbb18f5abe231",
+    "7ae3ec5a04da42ce",
+    "20c089bcabef7e93",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "2bdaa29fb2b22260"
+   ]
+  }
+ },
+ "xor": {
+  "start": {
+   "hash": "#activation=tanh&batchSize=10&dataset=xor&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.12345&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+   "iter": "000,000",
+   "lossTrain": "0.517",
+   "lossTest": "0.514",
+   "points": "c4623f6814155b08",
+   "canvases": [
+    "d0fc18f01e90624f",
+    "064454d1cf9cac33",
+    "5f25cdb0136c527e",
+    "637fd8824069cd02",
+    "9a2dc302f1adeb64",
+    "cac574f823e2026e",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "dc2b46ef32273077"
+   ],
+   "title": "A Neural Network Playground",
+   "dom": {
+    "header": "e65649b5bdf9e2b2",
+    "#top-controls": "eb138e63aa0bcb82",
+    "#main-part > .column.features": "c9e4630849ba9f12",
+    "#main-part > .column.hidden-layers": "c60febf738428d11",
+    "#main-part > .column.output": "f097df1fa362e94c",
+    ".more": "bb016a7902b4daea",
+    "#article-text": "9e3fb2e7b0a9a756",
+    "footer": "5f2ac68292e47e2e",
+    "dataHeading": "a1c0d80fb4b2bdee",
+    "datasetQuestion": "137fd413278c1ece",
+    ".ui-percTrainData": "75d94b0c9888ae23",
+    ".ui-noise": "72bf25993eaff1e9",
+    ".ui-batchSize": "4d22fca9d47e6c4b",
+    "#data-regen-button": "90107ef3af09da58"
+   },
+   "tiles": [
+    [
+     "d8862d22fda989e8",
+     "",
+     "dfb375671c45a74c"
+    ],
+    [
+     "8ecc9b9b0a622395",
+     "",
+     "8343180f2b9d2aea"
+    ],
+    [
+     "66c42eed905016fe",
+     "",
+     "6acac276a26f9b38"
+    ],
+    [
+     "690e63b8042fa16b",
+     "",
+     "6cf37b1f9d0adeb9"
+    ],
+    [
+     "2dd4aaef6cdca020",
+     "none",
+     "222b690cf21b5729"
+    ],
+    [
+     "96194077cb5a16b9",
+     "none",
+     "222b690cf21b5729"
+    ]
+   ]
+  },
+  "step1": {
+   "hash": "#activation=tanh&batchSize=10&dataset=xor&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.12345&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+   "iter": "000,001",
+   "lossTrain": "0.497",
+   "lossTest": "0.503",
+   "points": "c4623f6814155b08",
+   "canvases": [
+    "a50d9cd64798e912",
+    "1a9eb9044ec6dd03",
+    "fd531ffb706fdad1",
+    "19a7c3dcb84fe97f",
+    "5558ffa6260af2de",
+    "f4f32de324c352d2",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "e43d2d476943d6cf"
+   ]
+  },
+  "step10": {
+   "hash": "#activation=tanh&batchSize=10&dataset=xor&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.12345&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+   "iter": "000,010",
+   "lossTrain": "0.485",
+   "lossTest": "0.497",
+   "points": "c4623f6814155b08",
+   "canvases": [
+    "ec808eeb471ae830",
+    "8957837e1183c69d",
+    "ea91201581891199",
+    "c7da921831a0c572",
+    "c687258937189a19",
+    "37fca1fe60dc1c58",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "02e2a37852980a9f"
+   ]
+  }
+ },
+ "gauss": {
+  "start": {
+   "hash": "#activation=tanh&batchSize=10&dataset=gauss&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.12345&showTestData=true&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+   "iter": "000,000",
+   "lossTrain": "0.392",
+   "lossTest": "0.401",
+   "points": "1014900b2a64d84f",
+   "canvases": [
+    "d15e58b4fbe0339b",
+    "ea8c1f0ed1e7acf3",
+    "a49de3d27bcd4610",
+    "6e2cfcbfa4fdf27b",
+    "693c02c7ea363e5c",
+    "ba513d02a650b4f3",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "52615b28e35823e5"
+   ],
+   "title": "A Neural Network Playground",
+   "dom": {
+    "header": "e65649b5bdf9e2b2",
+    "#top-controls": "eb138e63aa0bcb82",
+    "#main-part > .column.features": "8f76f343ab3ebfe7",
+    "#main-part > .column.hidden-layers": "c60febf738428d11",
+    "#main-part > .column.output": "f503a29659f2f4f4",
+    ".more": "bb016a7902b4daea",
+    "#article-text": "95212f064ed1678a",
+    "footer": "5f2ac68292e47e2e",
+    "dataHeading": "a1c0d80fb4b2bdee",
+    "datasetQuestion": "137fd413278c1ece",
+    ".ui-percTrainData": "75d94b0c9888ae23",
+    ".ui-noise": "72bf25993eaff1e9",
+    ".ui-batchSize": "4d22fca9d47e6c4b",
+    "#data-regen-button": "90107ef3af09da58"
+   },
+   "tiles": [
+    [
+     "d8862d22fda989e8",
+     "",
+     "dfb375671c45a74c"
+    ],
+    [
+     "84af085ff50d7e3f",
+     "",
+     "8343180f2b9d2aea"
+    ],
+    [
+     "5bdc660afdd31db1",
+     "",
+     "6acac276a26f9b38"
+    ],
+    [
+     "690e63b8042fa16b",
+     "",
+     "6cf37b1f9d0adeb9"
+    ],
+    [
+     "2dd4aaef6cdca020",
+     "none",
+     "222b690cf21b5729"
+    ],
+    [
+     "96194077cb5a16b9",
+     "none",
+     "222b690cf21b5729"
+    ]
+   ]
+  },
+  "step1": {
+   "hash": "#activation=tanh&batchSize=10&dataset=gauss&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.12345&showTestData=true&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+   "iter": "000,001",
+   "lossTrain": "0.126",
+   "lossTest": "0.129",
+   "points": "1014900b2a64d84f",
+   "canvases": [
+    "636935768d85f465",
+    "0aad4a6e5e32bd97",
+    "7670cddf0582e315",
+    "f4289a04807eaf51",
+    "693c02c7ea363e5c",
+    "eadc20ed4c51f40b",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "878f741370dda122"
+   ]
+  },
+  "step10": {
+   "hash": "#activation=tanh&batchSize=10&dataset=gauss&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.12345&showTestData=true&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+   "iter": "000,010",
+   "lossTrain": "0.007",
+   "lossTest": "0.007",
+   "points": "1014900b2a64d84f",
+   "canvases": [
+    "3043b629b41bcab8",
+    "68fff0d791895b84",
+    "4458d60ab0d57cfa",
+    "46dba22fa4318463",
+    "f140c6fa227d8417",
+    "419f843b6cebe411",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "f71d6257cc923fef"
+   ]
+  }
+ },
+ "spiral": {
+  "start": {
+   "hash": "#activation=relu&batchSize=10&dataset=spiral&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=6,4,2&seed=0.12345&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+   "iter": "000,000",
+   "lossTrain": "0.499",
+   "lossTest": "0.515",
+   "points": "1f36ec3f554b854f",
+   "canvases": [
+    "d0cb500720487199",
+    "77e51c8eb47a6be3",
+    "e9e9ff592343435d",
+    "96381c3dc50256f7",
+    "25f8a37067b46cce",
+    "c58ddc00c49ecb0f",
+    "d06931f647b6aae2",
+    "3f6a2c8eee3306f5",
+    "1d89dae66b109c35",
+    "2e3a72d00e5089f6",
+    "c8b3669f6cc4e160",
+    "04cb28234d8983f3",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "029bbf1ee2ad58b0"
+   ],
+   "title": "A Neural Network Playground",
+   "dom": {
+    "header": "e65649b5bdf9e2b2",
+    "#top-controls": "eb138e63aa0bcb82",
+    "#main-part > .column.features": "72035645a6f98346",
+    "#main-part > .column.hidden-layers": "3488cfa0403dba7b",
+    "#main-part > .column.output": "4eac7566a59f13fc",
+    ".more": "bb016a7902b4daea",
+    "#article-text": "0aee5443d30e4bbf",
+    "footer": "5f2ac68292e47e2e",
+    "dataHeading": "a1c0d80fb4b2bdee",
+    "datasetQuestion": "137fd413278c1ece",
+    ".ui-percTrainData": "75d94b0c9888ae23",
+    ".ui-noise": "72bf25993eaff1e9",
+    ".ui-batchSize": "4d22fca9d47e6c4b",
+    "#data-regen-button": "90107ef3af09da58"
+   },
+   "tiles": [
+    [
+     "d8862d22fda989e8",
+     "",
+     "dfb375671c45a74c"
+    ],
+    [
+     "84af085ff50d7e3f",
+     "",
+     "8343180f2b9d2aea"
+    ],
+    [
+     "66c42eed905016fe",
+     "",
+     "6acac276a26f9b38"
+    ],
+    [
+     "10d91dfb218c5320",
+     "",
+     "6cf37b1f9d0adeb9"
+    ],
+    [
+     "2dd4aaef6cdca020",
+     "none",
+     "222b690cf21b5729"
+    ],
+    [
+     "96194077cb5a16b9",
+     "none",
+     "222b690cf21b5729"
+    ]
+   ]
+  },
+  "step1": {
+   "hash": "#activation=relu&batchSize=10&dataset=spiral&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=6,4,2&seed=0.12345&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+   "iter": "000,001",
+   "lossTrain": "0.493",
+   "lossTest": "0.504",
+   "points": "1f36ec3f554b854f",
+   "canvases": [
+    "5ef0030b7f7f6547",
+    "543a278f6dc35267",
+    "7ca0d7198b486407",
+    "642c278464679ef9",
+    "b8b8b7334233233b",
+    "a4a50f3d69d982e0",
+    "f40631097ffe37a4",
+    "1e1676edf6d510b0",
+    "cfef169c2cde8235",
+    "7e6dd079ebbdc8fe",
+    "704b74240e0d74d3",
+    "5a2c3f6de6ee8fda",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "d13ab7202b1056f6"
+   ]
+  },
+  "step10": {
+   "hash": "#activation=relu&batchSize=10&dataset=spiral&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=6,4,2&seed=0.12345&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+   "iter": "000,010",
+   "lossTrain": "0.479",
+   "lossTest": "0.490",
+   "points": "1f36ec3f554b854f",
+   "canvases": [
+    "e1b68e44ac92f3ff",
+    "b01938ec99723d06",
+    "109cef5cb6723668",
+    "2fd81dd65f09868e",
+    "5b819c4c71f57e12",
+    "fecd2cea18124a3b",
+    "eafc30ed5b354b8e",
+    "18d1dc433682ccf6",
+    "e42f631c5cc67098",
+    "6b606ba7f2091e19",
+    "1527ab0b54286287",
+    "559c65ae9014d298",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "915196c5bc6043bf"
+   ]
+  }
+ },
+ "reg-plane": {
+  "start": {
+   "hash": "#activation=tanh&batchSize=10&dataset=circle&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.12345&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=regression&initZero=false&hideText=false",
+   "iter": "000,000",
+   "lossTrain": "0.165",
+   "lossTest": "0.169",
+   "points": "a3e1b5a25803068e",
+   "canvases": [
+    "59e5ae9fd5865195",
+    "1c4bdb1c5b32cfb0",
+    "809d31d5790c753c",
+    "9ec9d3a169c5eb18",
+    "eb69b8839e9f1c35",
+    "2d2055af7d4db49c",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "bb052fc129fb083b"
+   ],
+   "title": "A Neural Network Playground",
+   "dom": {
+    "header": "e65649b5bdf9e2b2",
+    "#top-controls": "eb138e63aa0bcb82",
+    "#main-part > .column.features": "1cdfb5d5b8ee10ef",
+    "#main-part > .column.hidden-layers": "c60febf738428d11",
+    "#main-part > .column.output": "139fdf48eb84e7cb",
+    ".more": "bb016a7902b4daea",
+    "#article-text": "b2f661862f1a857a",
+    "footer": "5f2ac68292e47e2e",
+    "dataHeading": "a1c0d80fb4b2bdee",
+    "datasetQuestion": "137fd413278c1ece",
+    ".ui-percTrainData": "75d94b0c9888ae23",
+    ".ui-noise": "72bf25993eaff1e9",
+    ".ui-batchSize": "4d22fca9d47e6c4b",
+    "#data-regen-button": "90107ef3af09da58"
+   },
+   "tiles": [
+    [
+     "ab554aa3da28c170",
+     "none",
+     "222b690cf21b5729"
+    ],
+    [
+     "fad857d92bd267c7",
+     "none",
+     "222b690cf21b5729"
+    ],
+    [
+     "ac55ff03ba588cd8",
+     "none",
+     "222b690cf21b5729"
+    ],
+    [
+     "4b4e5ebf1f3e14e9",
+     "none",
+     "222b690cf21b5729"
+    ],
+    [
+     "54e91929d0413ddb",
+     "",
+     "5c9859b7df1788d6"
+    ],
+    [
+     "21d53ae535b1dce3",
+     "",
+     "5436c0a375394d2e"
+    ]
+   ]
+  },
+  "step1": {
+   "hash": "#activation=tanh&batchSize=10&dataset=circle&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.12345&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=regression&initZero=false&hideText=false",
+   "iter": "000,001",
+   "lossTrain": "0.056",
+   "lossTest": "0.057",
+   "points": "a3e1b5a25803068e",
+   "canvases": [
+    "204cf657c3b3eae8",
+    "a473e2fec9007664",
+    "52ffeadbd8e64d0b",
+    "8f65c534eb487df2",
+    "c99df5537a9a6501",
+    "375552bdf42ad489",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "6a0bab25b3f179ac"
+   ]
+  },
+  "step10": {
+   "hash": "#activation=tanh&batchSize=10&dataset=circle&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.12345&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=regression&initZero=false&hideText=false",
+   "iter": "000,010",
+   "lossTrain": "0.004",
+   "lossTest": "0.005",
+   "points": "a3e1b5a25803068e",
+   "canvases": [
+    "35a1dd55450877c2",
+    "356a389d88777148",
+    "b627dcf6a2de2e1c",
+    "463af7eeba742c47",
+    "c15bf33461e00ee5",
+    "ca519599b06f5156",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "7a6a9dcc9fb9e8d4"
+   ]
+  }
+ },
+ "reg-gauss": {
+  "start": {
+   "hash": "#activation=tanh&batchSize=10&dataset=circle&regDataset=reg-gauss&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.12345&showTestData=true&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=regression&initZero=false&hideText=false",
+   "iter": "000,000",
+   "lossTrain": "0.052",
+   "lossTest": "0.055",
+   "points": "482b9f1fb2dfd8ec",
+   "canvases": [
+    "59e5ae9fd5865195",
+    "1c4bdb1c5b32cfb0",
+    "809d31d5790c753c",
+    "9ec9d3a169c5eb18",
+    "eb69b8839e9f1c35",
+    "2d2055af7d4db49c",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "bb052fc129fb083b"
+   ],
+   "title": "A Neural Network Playground",
+   "dom": {
+    "header": "e65649b5bdf9e2b2",
+    "#top-controls": "eb138e63aa0bcb82",
+    "#main-part > .column.features": "1cdfb5d5b8ee10ef",
+    "#main-part > .column.hidden-layers": "c60febf738428d11",
+    "#main-part > .column.output": "097bfb05490a3d72",
+    ".more": "bb016a7902b4daea",
+    "#article-text": "00d83625689c7105",
+    "footer": "5f2ac68292e47e2e",
+    "dataHeading": "a1c0d80fb4b2bdee",
+    "datasetQuestion": "137fd413278c1ece",
+    ".ui-percTrainData": "75d94b0c9888ae23",
+    ".ui-noise": "72bf25993eaff1e9",
+    ".ui-batchSize": "4d22fca9d47e6c4b",
+    "#data-regen-button": "90107ef3af09da58"
+   },
+   "tiles": [
+    [
+     "ab554aa3da28c170",
+     "none",
+     "222b690cf21b5729"
+    ],
+    [
+     "fad857d92bd267c7",
+     "none",
+     "222b690cf21b5729"
+    ],
+    [
+     "ac55ff03ba588cd8",
+     "none",
+     "222b690cf21b5729"
+    ],
+    [
+     "4b4e5ebf1f3e14e9",
+     "none",
+     "222b690cf21b5729"
+    ],
+    [
+     "7d244ac13eb614ac",
+     "",
+     "5c9859b7df1788d6"
+    ],
+    [
+     "f9f6749fe6e0803f",
+     "",
+     "5436c0a375394d2e"
+    ]
+   ]
+  },
+  "step1": {
+   "hash": "#activation=tanh&batchSize=10&dataset=circle&regDataset=reg-gauss&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.12345&showTestData=true&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=regression&initZero=false&hideText=false",
+   "iter": "000,001",
+   "lossTrain": "0.044",
+   "lossTest": "0.047",
+   "points": "482b9f1fb2dfd8ec",
+   "canvases": [
+    "41c8d8aa90e374b6",
+    "9ac9455c0efbcbc9",
+    "9f87ff5b388aa785",
+    "e4991a275ea7a483",
+    "4921e0a0ed065283",
+    "30ee2d1000d505aa",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "5740794d1a7e0bf0"
+   ]
+  },
+  "step10": {
+   "hash": "#activation=tanh&batchSize=10&dataset=circle&regDataset=reg-gauss&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.12345&showTestData=true&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=regression&initZero=false&hideText=false",
+   "iter": "000,010",
+   "lossTrain": "0.037",
+   "lossTest": "0.040",
+   "points": "482b9f1fb2dfd8ec",
+   "canvases": [
+    "de368e7e5c934e1b",
+    "0a7205c2254ac7c2",
+    "eee76668c2bf72db",
+    "ad70dc7d8fb7235a",
+    "0f63151774b8a312",
+    "172b674a57c6797e",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "298694bf17b07f47"
+   ]
+  }
+ },
+ "switch": {
+  "switched": {
+   "hash": "#activation=tanh&batchSize=10&dataset=xor&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.62930&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+   "iter": "000,000",
+   "lossTrain": "0.497",
+   "lossTest": "0.500",
+   "points": "c7f9cc6f023e461b",
+   "canvases": [
+    "3095ee341128e8f9",
+    "64e32a8c335506e2",
+    "97e6ae1fa3b4d554",
+    "b795b241e0e6ccaf",
+    "9ab36c3aced0db21",
+    "158300cfa97b61c2",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "eeeb52714006faa0"
+   ],
+   "title": "A Neural Network Playground",
+   "dom": {
+    "header": "e65649b5bdf9e2b2",
+    "#top-controls": "eb138e63aa0bcb82",
+    "#main-part > .column.features": "2ee46874f130cb42",
+    "#main-part > .column.hidden-layers": "c60febf738428d11",
+    "#main-part > .column.output": "30c43ae549ffbbc2",
+    ".more": "bb016a7902b4daea",
+    "#article-text": "4151d3a51c0bdfc6",
+    "footer": "5f2ac68292e47e2e",
+    "dataHeading": "a1c0d80fb4b2bdee",
+    "datasetQuestion": "137fd413278c1ece",
+    ".ui-percTrainData": "75d94b0c9888ae23",
+    ".ui-noise": "72bf25993eaff1e9",
+    ".ui-batchSize": "4d22fca9d47e6c4b",
+    "#data-regen-button": "90107ef3af09da58"
+   },
+   "tiles": [
+    [
+     "d8862d22fda989e8",
+     "",
+     "dfb375671c45a74c"
+    ],
+    [
+     "8ecc9b9b0a622395",
+     "",
+     "8343180f2b9d2aea"
+    ],
+    [
+     "66c42eed905016fe",
+     "",
+     "6acac276a26f9b38"
+    ],
+    [
+     "690e63b8042fa16b",
+     "",
+     "6cf37b1f9d0adeb9"
+    ],
+    [
+     "2dd4aaef6cdca020",
+     "none",
+     "222b690cf21b5729"
+    ],
+    [
+     "96194077cb5a16b9",
+     "none",
+     "222b690cf21b5729"
+    ]
+   ]
+  },
+  "regenerated": {
+   "hash": "#activation=tanh&batchSize=10&dataset=xor&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.68470&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+   "iter": "000,000",
+   "lossTrain": "0.497",
+   "lossTest": "0.500",
+   "points": "0413f55228421553",
+   "canvases": [
+    "3095ee341128e8f9",
+    "64e32a8c335506e2",
+    "97e6ae1fa3b4d554",
+    "b795b241e0e6ccaf",
+    "9ab36c3aced0db21",
+    "158300cfa97b61c2",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "eeeb52714006faa0"
+   ]
+  },
+  "step5": {
+   "hash": "#activation=tanh&batchSize=10&dataset=xor&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.68470&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+   "iter": "000,005",
+   "lossTrain": "0.486",
+   "lossTest": "0.493",
+   "points": "0413f55228421553",
+   "canvases": [
+    "663103425d81f0c6",
+    "578ed24d11e61b7d",
+    "1ac9188a54cf6eb6",
+    "eb6da4bcc2603c13",
+    "46a6d32c884ac824",
+    "b22e79d6c8cb7bb7",
+    "a90cb02b0e28dc90",
+    "cd7b8c158e3772d6",
+    "c064d81fc440a27e",
+    "7ef00a38703bdef0",
+    "77f24ac315ebeb17",
+    "c9e47d69dae470ee",
+    "3057199bf0641c03",
+    "0ba93332c79fb1cf"
+   ]
+  }
+ }
+}

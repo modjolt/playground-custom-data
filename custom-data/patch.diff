@@ -1,0 +1,414 @@
+diff --git a/index.html b/index.html
+index 3f6060d636b6bfa48f927a226f1fa6bcf922a4dc..5277144ffe0c9cdce0a83fa25c40f5eee6e3b715 100644
+--- a/index.html
++++ b/index.html
+@@ -169,6 +169,19 @@ limitations under the License.
+           <div class="dataset" title="Multi gaussian">
+             <canvas class="data-thumbnail" data-regDataset="reg-gauss"></canvas>
+           </div>
++          <div class="dataset" title="Your data">
++            <canvas class="data-thumbnail" data-dataset="custom"></canvas>
++          </div>
++          <div class="dataset" title="Your data">
++            <canvas class="data-thumbnail" data-regDataset="reg-custom"></canvas>
++          </div>
++        </div>
++        <div class="custom-data">
++          <button class="basic-button" id="custom-data-button" title="Load your own points from a CSV or JSON file: x, y and label for each point">
++            Load your data
++          </button>
++          <input type="file" id="custom-data-file" accept=".csv,.tsv,.txt,.json,text/csv,application/json" hidden>
++          <p id="custom-data-status" role="status" aria-live="polite"></p>
+         </div>
+       </div>
+       <div>
+diff --git a/src/dataset.ts b/src/dataset.ts
+index 1c1a96890ebf2f60290a0f64bc908e17ad159055..518bae06344cb7255dfa021ef9b7e8cb4db59baf 100644
+--- a/src/dataset.ts
++++ b/src/dataset.ts
+@@ -239,3 +239,150 @@ function dist(a: Point, b: Point): number {
+   let dy = a.y - b.y;
+   return Math.sqrt(dx * dx + dy * dy);
+ }
++
++/** The most points a loaded file may have (training runs over all of them every step). */
++export const MAX_CUSTOM_POINTS = 2000;
++/** The fewest, so that every training/test ratio leaves at least one point on each side. */
++export const MIN_CUSTOM_POINTS = 10;
++
++/** A point from the user's own file, already moved into the -6..6 view. */
++type CustomPoint = {x: number, y: number, value: number};
++
++let customPoints: CustomPoint[] = [];
++/** The two label values of a two-class file (lower is orange, higher is blue). */
++let customClasses: number[] = null;
++let customMaxAbs = 1;
++
++export function hasCustomData(): boolean {
++  return customPoints.length > 0;
++}
++
++/** Classification on the user's own points: labels become -1 or 1. */
++export function classifyCustomData(numSamples: number, noise: number):
++    Example2D[] {
++  return customPoints.map(p => {
++    let label = customClasses != null ?
++        (p.value === customClasses[1] ? 1 : -1) : (p.value > 0 ? 1 : -1);
++    return {x: p.x, y: p.y, label};
++  });
++}
++
++/** Regression on the user's own points: values are scaled into -1..1. */
++export function regressCustomData(numSamples: number, noise: number):
++    Example2D[] {
++  return customPoints.map(p => {
++    return {x: p.x, y: p.y, label: p.value / customMaxAbs};
++  });
++}
++
++/** What loading a file did, to tell the user. */
++export type CustomDataInfo = {count: number, scaled: boolean};
++
++/**
++ * Reads the user's own points from a CSV (x, y, label per line; comma,
++ * semicolon, tab or space separated; an optional header line naming the
++ * columns) or a JSON array of {x, y, label} objects or [x, y, label] arrays.
++ * Throws an Error with a message for the user if the file can't be used.
++ */
++export function parseCustomData(text: string): number[][] {
++  text = text.replace(/^﻿/, "");
++  let rows: number[][] = [];
++  let trimmed = text.trim();
++  if (trimmed === "") {
++    throw new Error("The file is empty.");
++  }
++  if (trimmed[0] === "[" || trimmed[0] === "{") {
++    let json: any;
++    try {
++      json = JSON.parse(trimmed);
++    } catch (e) {
++      throw new Error("The file is not valid JSON.");
++    }
++    if (!Array.isArray(json)) {
++      throw new Error("The JSON must be an array of points.");
++    }
++    json.forEach((p: any, i: number) => {
++      let row = Array.isArray(p) ? p : (p != null ? [p.x, p.y, p.label] : []);
++      let nums = row.slice(0, 3).map((v: any) =>
++          typeof v === "string" && v.trim() !== "" ? +v : v);
++      if (nums.length < 3 ||
++          nums.some((v: any) => typeof v !== "number" || !isFinite(v))) {
++        throw new Error(`Point ${i + 1}: expected numbers x, y and label.`);
++      }
++      rows.push(nums);
++    });
++  } else {
++    let lines = text.split(/\r\n|\r|\n/);
++    let columns = [0, 1, 2];
++    let headerSeen = false;
++    lines.forEach((line, i) => {
++      let content = line.trim();
++      if (content === "" || content[0] === "#") {
++        return;
++      }
++      let cells = content.split(/\s*[,;\t]\s*|\s+/);
++      let nums = columns.map(c => cells[c] == null || cells[c] === "" ?
++          NaN : +cells[c]);
++      if (nums.every(v => isFinite(v))) {
++        rows.push(nums);
++        return;
++      }
++      if (!headerSeen && rows.length === 0) {
++        headerSeen = true;
++        let names = cells.map(c => c.replace(/^["']|["']$/g, "").toLowerCase());
++        let ix = names.indexOf("x");
++        let iy = names.indexOf("y");
++        let il = names.indexOf("label");
++        if (ix >= 0 && iy >= 0 && il >= 0) {
++          columns = [ix, iy, il];
++        }
++        return;
++      }
++      throw new Error(`Line ${i + 1}: expected numbers x, y and label, ` +
++          `got "${content.slice(0, 40)}".`);
++    });
++  }
++  if (rows.length < MIN_CUSTOM_POINTS) {
++    throw new Error(`The file has ${rows.length} points; at least ` +
++        `${MIN_CUSTOM_POINTS} are needed.`);
++  }
++  if (rows.length > MAX_CUSTOM_POINTS) {
++    throw new Error(`The file has ${rows.length} points; at most ` +
++        `${MAX_CUSTOM_POINTS} are supported.`);
++  }
++  return rows;
++}
++
++/**
++ * Makes parsed rows the custom dataset. Points that don't fit the -6..6
++ * view are all moved and scaled by the same amount on both axes, so the
++ * shape of the data stays the same.
++ */
++export function setCustomData(rows: number[][]): CustomDataInfo {
++  let xs = rows.map(r => r[0]);
++  let ys = rows.map(r => r[1]);
++  let minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
++  let minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
++  let scaled = Math.max(Math.abs(minX), Math.abs(maxX),
++      Math.abs(minY), Math.abs(maxY)) > 6;
++  let cx = 0, cy = 0, k = 1;
++  if (scaled) {
++    cx = (minX + maxX) / 2;
++    cy = (minY + maxY) / 2;
++    let half = Math.max(maxX - minX, maxY - minY) / 2;
++    k = half > 0 ? 5 / half : 1;
++  }
++  customPoints = rows.map(r =>
++      ({x: (r[0] - cx) * k, y: (r[1] - cy) * k, value: r[2]}));
++  let values: number[] = [];
++  rows.forEach(r => {
++    if (values.indexOf(r[2]) === -1) {
++      values.push(r[2]);
++    }
++  });
++  values.sort((a, b) => a - b);
++  customClasses = values.length === 2 ? values : null;
++  customMaxAbs = Math.max(1, Math.max.apply(null,
++      rows.map(r => Math.abs(r[2]))));
++  return {count: rows.length, scaled};
++}
+diff --git a/src/playground.ts b/src/playground.ts
+index aeac0f9c4abc5e735c30a8dc024779fb0311f5ac..7e8889861d1d0256bf5a43ed934e032796c446cd 100644
+--- a/src/playground.ts
++++ b/src/playground.ts
+@@ -26,6 +26,7 @@ import {
+   Problem
+ } from "./state";
+ import {Example2D, shuffle} from "./dataset";
++import * as dataset from "./dataset";
+ import {AppendingLineChart} from "./linechart";
+ import * as d3 from 'd3';
+ 
+@@ -143,6 +144,10 @@ class Player {
+ 
+ let state = State.deserializeState();
+ 
++/** Where the user's own points are kept between visits (this browser only). */
++const CUSTOM_DATA_KEY = "playground-custom-data";
++restoreCustomData();
++
+ // Filter out inputs that are hidden.
+ state.getHiddenProps().forEach(prop => {
+   if (prop in INPUTS) {
+@@ -209,6 +214,11 @@ function makeGUI() {
+   let dataThumbnails = d3.selectAll("canvas[data-dataset]");
+   dataThumbnails.on("click", function() {
+     let newDataset = datasets[this.dataset.dataset];
++    if (newDataset === dataset.classifyCustomData &&
++        !dataset.hasCustomData()) {
++      chooseCustomDataFile();
++      return;
++    }
+     if (newDataset === state.dataset) {
+       return; // No-op.
+     }
+@@ -228,6 +238,11 @@ function makeGUI() {
+   let regDataThumbnails = d3.selectAll("canvas[data-regDataset]");
+   regDataThumbnails.on("click", function() {
+     let newDataset = regDatasets[this.dataset.regdataset];
++    if (newDataset === dataset.regressCustomData &&
++        !dataset.hasCustomData()) {
++      chooseCustomDataFile();
++      return;
++    }
+     if (newDataset === state.regDataset) {
+       return; // No-op.
+     }
+@@ -244,6 +259,15 @@ function makeGUI() {
+   d3.select(`canvas[data-regDataset=${regDatasetKey}]`)
+     .classed("selected", true);
+ 
++  d3.select("#custom-data-button").on("click", chooseCustomDataFile);
++  d3.select("#custom-data-file").on("change", function() {
++    let file: File = this.files && this.files[0];
++    this.value = "";
++    if (file != null) {
++      loadCustomDataFile(file);
++    }
++  });
++
+   d3.select("#add-layers").on("click", () => {
+     if (state.numHiddenLayers >= 6) {
+       return;
+@@ -916,6 +940,11 @@ function oneStep(): void {
+       nn.updateWeights(network, state.learningRate, state.regularizationRate);
+     }
+   });
++  // A small file of the user's own may have fewer training points than the
++  // batch size: learn from the last, smaller batch too.
++  if (usingCustomData() && trainData.length % state.batchSize !== 0) {
++    nn.updateWeights(network, state.learningRate, state.regularizationRate);
++  }
+   // Compute the loss.
+   lossTrain = getLoss(network, trainData);
+   lossTest = getLoss(network, testData);
+@@ -1002,6 +1031,12 @@ function drawDatasetThumbnails() {
+       context.fillStyle = colorScale(d.label);
+       context.fillRect(w * (d.x + 6) / 12, h * (d.y + 6) / 12, 4, 4);
+     });
++    if (data.length === 0) {
++      // The "Your data" tile before a file is loaded.
++      context.fillStyle = "#777";
++      context.fillRect(w / 2 - 4, h / 2 - 24, 8, 48);
++      context.fillRect(w / 2 - 24, h / 2 - 4, 48, 8);
++    }
+     d3.select(canvas.parentNode).style("display", null);
+   }
+   d3.selectAll(".dataset").style("display", "none");
+@@ -1087,6 +1122,100 @@ function generateData(firstTime = false) {
+   heatMap.updateTestPoints(state.showTestData ? testData : []);
+ }
+ 
++function chooseCustomDataFile() {
++  (document.getElementById("custom-data-file") as HTMLInputElement).click();
++}
++
++function usingCustomData(): boolean {
++  return state.problem === Problem.CLASSIFICATION ?
++      state.dataset === dataset.classifyCustomData :
++      state.regDataset === dataset.regressCustomData;
++}
++
++function showCustomDataStatus(message: string, isError: boolean) {
++  d3.select("#custom-data-status").text(message).classed("error", isError);
++}
++
++function loadCustomDataFile(file: File) {
++  let reader = new FileReader();
++  reader.onload = () => {
++    let rows: number[][];
++    try {
++      rows = dataset.parseCustomData(reader.result as string);
++    } catch (e) {
++      showCustomDataStatus(`${file.name}: ${e.message}`, true);
++      return;
++    }
++    let info = dataset.setCustomData(rows);
++    try {
++      localStorage.setItem(CUSTOM_DATA_KEY,
++          JSON.stringify({name: file.name, rows}));
++    } catch (e) {
++      // Not kept for the next visit; the data is still used now.
++    }
++    showCustomDataStatus(customDataMessage(file.name, info), false);
++    if (state.problem === Problem.CLASSIFICATION) {
++      state.dataset = dataset.classifyCustomData;
++    } else {
++      state.regDataset = dataset.regressCustomData;
++    }
++    selectDatasetThumbnails();
++    drawDatasetThumbnails();
++    generateData();
++    parametersChanged = true;
++    reset();
++  };
++  reader.onerror = () => {
++    showCustomDataStatus(`${file.name}: the file could not be read.`, true);
++  };
++  reader.readAsText(file);
++}
++
++function customDataMessage(name: string, info: dataset.CustomDataInfo) {
++  return `${info.count} points from ${name}` +
++      (info.scaled ? ", scaled to fit the view." : ".");
++}
++
++/** Brings back the points loaded on an earlier visit, if any. */
++function restoreCustomData() {
++  let saved: {name: string, rows: number[][]} = null;
++  try {
++    saved = JSON.parse(localStorage.getItem(CUSTOM_DATA_KEY));
++  } catch (e) {
++    saved = null;
++  }
++  if (saved != null && Array.isArray(saved.rows)) {
++    try {
++      let info = dataset.setCustomData(dataset.parseCustomData(
++          JSON.stringify(saved.rows)));
++      d3.select("#custom-data-status")
++          .text(customDataMessage(saved.name, info));
++    } catch (e) {
++      // Ignore what can't be used any more.
++    }
++  }
++  // A link that asks for "Your data" without any loaded falls back to the
++  // default dataset.
++  if (!dataset.hasCustomData()) {
++    if (state.dataset === dataset.classifyCustomData) {
++      state.dataset = dataset.classifyCircleData;
++    }
++    if (state.regDataset === dataset.regressCustomData) {
++      state.regDataset = dataset.regressPlane;
++    }
++  }
++}
++
++function selectDatasetThumbnails() {
++  d3.selectAll("canvas[data-dataset]").classed("selected", false);
++  d3.selectAll("canvas[data-regDataset]").classed("selected", false);
++  d3.select(`canvas[data-dataset=${getKeyFromValue(datasets, state.dataset)}]`)
++    .classed("selected", true);
++  d3.select(`canvas[data-regDataset=${
++      getKeyFromValue(regDatasets, state.regDataset)}]`)
++    .classed("selected", true);
++}
++
+ let firstInteraction = true;
+ let parametersChanged = false;
+ 
+diff --git a/src/state.ts b/src/state.ts
+index 42dc8154aeacfbb23db73fd743e098f914aac159..c5a866618d8314f1ff01926dea5bf6924fb859c7 100644
+--- a/src/state.ts
++++ b/src/state.ts
+@@ -40,12 +40,14 @@ export let datasets: {[key: string]: dataset.DataGenerator} = {
+   "xor": dataset.classifyXORData,
+   "gauss": dataset.classifyTwoGaussData,
+   "spiral": dataset.classifySpiralData,
++  "custom": dataset.classifyCustomData,
+ };
+ 
+ /** A map between dataset names and functions that generate regression data. */
+ export let regDatasets: {[key: string]: dataset.DataGenerator} = {
+   "reg-plane": dataset.regressPlane,
+-  "reg-gauss": dataset.regressGaussian
++  "reg-gauss": dataset.regressGaussian,
++  "reg-custom": dataset.regressCustomData
+ };
+ 
+ export function getKeyFromValue(obj: any, value: any): string {
+diff --git a/styles.css b/styles.css
+index 87b9bc5d8a70c85815ca9c8b4e70d73653335b89..c5a9031d56ef6e7bb0e19d79ba1a812224bd8446 100644
+--- a/styles.css
++++ b/styles.css
+@@ -545,6 +545,21 @@ g.column rect {
+   display: none;
+ }
+ 
++#main-part .data.column .custom-data .basic-button {
++  margin-top: 0;
++}
++
++#main-part .data.column #custom-data-status {
++  font-size: 11px;
++  line-height: 1.3em;
++  margin: 6px 0 0;
++  overflow-wrap: break-word;
++}
++
++#main-part .data.column #custom-data-status.error {
++  color: #c62828;
++}
++
+ #main-part .data.column p.slider {
+   margin: 0 -25px 20px;
+ }
