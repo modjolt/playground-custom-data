@@ -5,7 +5,7 @@
 
 **Official ModJolt mod.** Not endorsed by Google or the TensorFlow project.
 
-**On a Mac this is not a native app.** The app runs inside ModJolt's Linux VM. It also runs on Linux. The checks ran in a Debian virtual machine, not on hardware.
+**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. It also runs on Linux. The checks ran in a Debian virtual machine, not on hardware.
 
 ![TensorFlow Playground trained on 120 points loaded from a CSV file: the data column shows a Load your data button and the file name, and the output shows the learned boundary](images/trained.png)
 
@@ -39,8 +39,8 @@ A Load your data button in the Data column reads a CSV or JSON file of x, y, lab
 
 | | Application runtime | Check record |
 |---|---|---|
-| macOS | Not a native Mac app. On a Mac the app runs inside ModJolt's Linux VM. | 2026-12-13, in that VM, with ModJolt 0.4.0-rc.3. Code: TensorFlow Playground 02469bd, mod tree `67bd4eb6b8a4032982c32aa55485b8c3f51789d3`. Evidence: `custom-data/images/trained.png` in that tree. Checks: `data-loaded` and `stock-unchanged`. |
-| Linux | The app runs on Linux. | Debian 13 virtual machine, not hardware. Date not recorded. Code: TensorFlow Playground 02469bd, mod tree `67bd4eb6b8a4032982c32aa55485b8c3f51789d3`. |
+| macOS | Native. Installed, built and the feature tried on a Mac, 2026-12-15, with ModJolt 0.4.0-rc.6. | Its checks need a browser and do not run on a Mac when you add the mod. See Linux. |
+| Linux | The app runs on Linux. | Debian 13 virtual machine, not hardware. Date not recorded. Code: TensorFlow Playground 02469bd, mod tree `67bd4eb6b8a4032982c32aa55485b8c3f51789d3`. Evidence: `custom-data/images/trained.png` in that tree. Checks: `data-loaded` and `stock-unchanged`. |
 
 Checked with Node.js 22. Builds the app before its checks.
 
