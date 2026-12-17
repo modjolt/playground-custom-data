@@ -5,8 +5,6 @@
 
 **Official ModJolt mod.** Not endorsed by Google or the TensorFlow project.
 
-**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. It also runs on Linux. Checked on Debian, in a virtual machine.
-
 ![TensorFlow Playground trained on 120 points loaded from a CSV file: the data column shows a Load your data button and the file name, and the output shows the learned boundary](images/trained.png)
 
 **[Open it in your browser](https://github.com/modjolt/playground-custom-data/releases/latest/download/playground-custom-data.html)**: one HTML file (0.5 MB). Save it, open it, and your data stays on your computer.
@@ -16,6 +14,8 @@ In [TensorFlow Playground](https://github.com/tensorflow/playground) (master at 
 **Asked for in** [playground #119](https://github.com/tensorflow/playground/issues/119) ([our answer](https://github.com/tensorflow/playground/issues/119#issuecomment-7667970632)).
 
 ## Install
+
+**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. It also runs on Linux. Checked on Debian, in a virtual machine.
 
 **1.** Once, in Claude Code:
 
