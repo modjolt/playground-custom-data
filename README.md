@@ -11,6 +11,8 @@
 
 In [TensorFlow Playground](https://github.com/tensorflow/playground) (master at **02469bd**; the repo has no releases), a "Load your data" button trains the network on your own points from a CSV or JSON file.
 
+**Asked for in** [playground #119](https://github.com/tensorflow/playground/issues/119) ([our answer](https://github.com/tensorflow/playground/issues/119#issuecomment-7667970632)).
+
 ## Install
 
 **1.** Once, in Claude Code:
