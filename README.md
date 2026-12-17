@@ -9,6 +9,8 @@
 
 ![TensorFlow Playground trained on 120 points loaded from a CSV file: the data column shows a Load your data button and the file name, and the output shows the learned boundary](images/trained.png)
 
+**[Open it in your browser](https://github.com/modjolt/playground-custom-data/releases/latest/download/playground-custom-data.html)**: one HTML file (0.5 MB). Save it, open it, and your data stays on your computer.
+
 In [TensorFlow Playground](https://github.com/tensorflow/playground) (master at **02469bd**; the repo has no releases), a "Load your data" button trains the network on your own points from a CSV or JSON file.
 
 **Asked for in** [playground #119](https://github.com/tensorflow/playground/issues/119) ([our answer](https://github.com/tensorflow/playground/issues/119#issuecomment-7667970632)).
